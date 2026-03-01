@@ -1,0 +1,45 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
+/*   Updated: 2026/02/28 19:57:51 by matguima         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+# include <limits.h>
+# include <stdlib.h>
+# include <unistd.h>
+# include <stdbool.h>
+
+typedef struct s_stack
+{
+	int				value;
+	int				i;
+	int				position;
+	int				target;
+	int				cost_a;
+	int				cost_b;
+	struct s_stack	*next;
+	struct s_stack	*previous;
+}					t_stack;
+
+//treatments
+void	is_null_or_white_space(char **matrix, int len);
+void	print_erro(int i);
+char	**remove_exe(char **matrix, int len);
+int		start_treatment(char **matrix);
+
+//libft
+char	**ft_split(char const *s, char c);
+char	*ft_strdup(const char *str);
+char	*ft_strjoin(char *s1, char *s2);
+int		ft_strlen(const char *str);
+char	*ft_substr(char const *s, int start, int len);
+int		matrix_len(char **matrix);
+#endif

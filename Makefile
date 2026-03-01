@@ -1,0 +1,50 @@
+CC = cc
+CFLAGS = -Wall -Werror -Wextra -g
+NAME = push_swap
+NAME_BONUS = checker
+
+MAIN =	main.c
+
+TREATMENTS =	treatments/is_null_or_white_space.c \
+				treatments/print_erro.c \
+				treatments/remove_exe.c \
+				treatments/start_treatment.c \
+
+LIBFT = libft/ft_split.c \
+		libft/ft_strdup.c \
+		libft/ft_strjoin.c \
+		libft/ft_strlen.c \
+		libft/ft_substr.c \
+		libft/matrix_len.c \
+		
+
+SRCS = $(MAIN) $(TREATMENTS) $(LIBFT)
+
+#SRCS_BONUS = 
+				
+OBJS = $(SRCS:.c=.o)
+#OBJS_BONUS = $(SRCS_BONUS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $@
+	@echo "push_swap compiled!"
+
+#bonus: $(OBJS_BONUS)
+#	$(CC) $(CFLAGS) $(OBJS_BONUS) -o $(NAME_BONUS)
+
+.o: .c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	@rm -f $(OBJS) $(OBJS_BONUS)
+	@echo "Object files cleaned"
+
+fclean:
+	@rm -f $(NAME) $(NAME_BONUS) $(OBJS) $(OBJS_BONUS)
+	@echo "All clean!"
+
+re: fclean all
+
+.PHONY: all clean fclean re bonus
