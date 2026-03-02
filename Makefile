@@ -8,14 +8,19 @@ MAIN =	main.c
 TREATMENTS =	treatments/is_null_or_white_space.c \
 				treatments/print_erro.c \
 				treatments/remove_exe.c \
-				treatments/start_treatment.c \
+				treatments/start_treatments.c \
+				treatments/convert_to_int.c \
+				treatments/free_matrixstr.c \
+				treatments/is_duplicate.c \
 
 LIBFT = libft/ft_split.c \
 		libft/ft_strdup.c \
 		libft/ft_strjoin.c \
 		libft/ft_strlen.c \
-		libft/ft_substr.c \
 		libft/matrix_len.c \
+		libft/ft_isntnum.c \
+		libft/ft_substr.c \
+		libft/ft_atol.c \
 		
 
 SRCS = $(MAIN) $(TREATMENTS) $(LIBFT)
