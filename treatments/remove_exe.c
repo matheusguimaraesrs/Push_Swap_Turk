@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 16:19:56 by matguima          #+#    #+#             */
-/*   Updated: 2026/02/28 19:05:42 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/01 14:53:43 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,11 @@ char	**remove_exe(char **matrix, int len)
 
 	i = 1;
 	str = ft_strdup(matrix[i]);
-	if (len > 1)
+	while (i < len)
 	{
-		while (i < len)
-		{
-			str = ft_strjoin(str, " ");
-			str = ft_strjoin(str, matrix[i + 1]);
-			i++;
-		}
+		str = ft_strjoin(str, " ");
+		str = ft_strjoin(str, matrix[i + 1]);
+		i++;
 	}
 	new_matrix = ft_split(str, ' ');
 	return (new_matrix);
