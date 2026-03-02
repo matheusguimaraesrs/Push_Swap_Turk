@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/02/28 19:57:51 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/01 19:59:50 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdbool.h>
+# include <stdio.h>
 
 typedef struct s_stack
 {
@@ -33,13 +34,19 @@ typedef struct s_stack
 void	is_null_or_white_space(char **matrix, int len);
 void	print_erro(int i);
 char	**remove_exe(char **matrix, int len);
-int		start_treatment(char **matrix);
+int		*start_treatments(char **matrix);
+int		*convert_to_int(char **list_str, int len);
+void	free_matrixstr(char **list_str);
+void    is_duplicate(int *, int len);
 
 //libft
-char	**ft_split(char const *s, char c);
+char	**ft_split(char *s, char c);
 char	*ft_strdup(const char *str);
 char	*ft_strjoin(char *s1, char *s2);
 int		ft_strlen(const char *str);
 char	*ft_substr(char const *s, int start, int len);
 int		matrix_len(char **matrix);
+void	ft_isntnum(char **matrix);
+long    ft_atol(char *str);
+
 #endif
