@@ -23,9 +23,12 @@ LIBFT = libft/ft_split.c \
 		libft/ft_substr.c \
 		libft/ft_atol.c \
 		libft/ft_isdigit.c \
-		
 
-SRCS = $(MAIN) $(TREATMENTS) $(LIBFT)
+LINKED = linked_list/linked_list_treatments.c \
+
+SORT = sort/sort_list.c \
+		
+SRCS = $(MAIN) $(TREATMENTS) $(LIBFT) $(LINKED) $(SORT)
 
 #SRCS_BONUS = 
 				

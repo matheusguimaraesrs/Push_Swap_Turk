@@ -6,21 +6,21 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/02 21:42:51 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/03 19:23:53 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include <limits.h>
-# include <stdlib.h>
-# include <unistd.h>
 # include <stdbool.h>
 # include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_stack
 {
-	int				value;
+	int				number;
 	int				i;
 	int				position;
 	int				target;
@@ -30,25 +30,33 @@ typedef struct s_stack
 	struct s_stack	*previous;
 }					t_stack;
 
-//treatments
-void	is_null_or_white_space(char **matrix, int len);
-void	print_erro(int i);
-char	**remove_exe(char **matrix, int len);
-int		*start_treatments(char **matrix);
-int		*convert_to_int(char **list_str, int len);
-void	free_matrixstr(char **list_str);
-void    is_duplicate(int *, int len);
-bool    already_sorted(int *numbers, int len);
+// treatments
+void				is_null_or_white_space(char **matrix, int len);
+void				print_erro(int i);
+char				**remove_exe(char **matrix, int len);
+int					*start_treatments(char **matrix, int *len);
+int					*convert_to_int(char **list_str, int len);
+void				free_matrixstr(char **list_str);
+void				is_duplicate(int *numbers, int len);
+bool				already_sorted(int *numbers, int len);
 
-//libft
-char	**ft_split(char *s, char c);
-char	*ft_strdup(const char *str);
-char	*ft_strjoin(char *s1, char *s2);
-int		ft_strlen(const char *str);
-char	*ft_substr(char const *s, int start, int len);
-int		matrix_len(char **matrix);
-void	ft_isntnum(char **matrix);
-long    ft_atol(char *str);
-int		ft_isdigit(int c);
+// libft
+char				**ft_split(char *s, char c);
+char				*ft_strdup(const char *str);
+char				*ft_strjoin(char *s1, char *s2);
+int					ft_strlen(const char *str);
+char				*ft_substr(char const *s, int start, int len);
+int					matrix_len(char **matrix);
+void				ft_isntnum(char **matrix);
+long				ft_atol(char *str);
+int					ft_isdigit(int c);
+
+// linked_list
+t_stack				*instance_node(int number);
+void				free_list(t_stack **lst);
+
+// sort
+void				sort_list(t_stack **a, t_stack **b, int *numbers, int len);
+
 
 #endif

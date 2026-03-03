@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:20:12 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/02 22:28:29 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/03 19:26:51 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,22 +14,26 @@
 
 int	main(int argc, char **argv)
 {
-	// t_stack	*a;
-	// t_stack	*b;
 	int	*numbers;
-	int	len = 0;
-	
+	int	len;
+	t_stack	*a;
+	t_stack	*b;
+
+	len = 0;
 	if (argc < 2)
 		return (1);
 	if (argc >= 2)
 	{
-		numbers = start_treatments(argv);
-		
-		while (numbers[len])
-			len++;
-		len--;
-		for (int i = 0; i < len; i++)
-			printf("%d ", numbers[i]);
+		numbers = start_treatments(argv, &len);
+		sort_list(&a, &b, numbers, len);
+
+		t_stack	*tmp = a;
+		while (tmp)
+		{
+			printf("%d ", tmp->number);
+			tmp = tmp->next;
+		}
+		free_list(&a);
 		free(numbers);
 	}
 	return (0);
