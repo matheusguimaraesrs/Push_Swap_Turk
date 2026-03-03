@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/01 13:38:02 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/01 20:45:33 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/02 19:40:17 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,13 @@ void	ft_isntnum(char **matrix)
 		{
 			c = matrix[i][j];
 			if (c == '+' || c == '-')
+			{
+				if (j > 0 && ft_isdigit(matrix[i][j - 1]))
+					print_erro(2);
 				c = matrix[i][++j];
+				if (c == '\0' || c == ' ')
+					print_erro(2);
+			}
 			if ((c < '0' || c > '9') && c != ' ')
 				print_erro(2);
 			j++;

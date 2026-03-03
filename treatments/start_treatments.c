@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 13:27:26 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/01 20:57:39 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/02 21:47:28 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,7 @@ int	*start_treatments(char **matrix)
 	if (!numbers)
 		print_erro(2);
 	is_duplicate(numbers, len);
+	if (already_sorted(numbers, len))
+		exit(1);
 	return (numbers);
 }

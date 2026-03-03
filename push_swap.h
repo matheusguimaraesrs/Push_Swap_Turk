@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/01 19:59:50 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/02 21:42:51 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ int		*start_treatments(char **matrix);
 int		*convert_to_int(char **list_str, int len);
 void	free_matrixstr(char **list_str);
 void    is_duplicate(int *, int len);
+bool    already_sorted(int *numbers, int len);
 
 //libft
 char	**ft_split(char *s, char c);
@@ -48,5 +49,6 @@ char	*ft_substr(char const *s, int start, int len);
 int		matrix_len(char **matrix);
 void	ft_isntnum(char **matrix);
 long    ft_atol(char *str);
+int		ft_isdigit(int c);
 
 #endif

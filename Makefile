@@ -12,6 +12,7 @@ TREATMENTS =	treatments/is_null_or_white_space.c \
 				treatments/convert_to_int.c \
 				treatments/free_matrixstr.c \
 				treatments/is_duplicate.c \
+				treatments/already_sorted.c \
 
 LIBFT = libft/ft_split.c \
 		libft/ft_strdup.c \
@@ -21,6 +22,7 @@ LIBFT = libft/ft_split.c \
 		libft/ft_isntnum.c \
 		libft/ft_substr.c \
 		libft/ft_atol.c \
+		libft/ft_isdigit.c \
 		
 
 SRCS = $(MAIN) $(TREATMENTS) $(LIBFT)
