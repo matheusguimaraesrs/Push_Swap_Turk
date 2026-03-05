@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 16:48:15 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/03 19:15:57 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/05 12:27:35 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ static void	create_stack_a(t_stack **a, int *numbers, int len)
 		new_node = instance_node(numbers[i]);
 		if (!new_node)
 			return ;
+		new_node->position = i;
 		if (*a == NULL)
 			*a = new_node;
 		else
@@ -38,9 +39,14 @@ static void	create_stack_a(t_stack **a, int *numbers, int len)
 	}
 }
 
+
+
 void	sort_list(t_stack **a, t_stack **b, int *numbers, int len)
 {
-	*a = NULL;
-	*b = NULL;
 	create_stack_a(a, numbers, len);
+	find_index(*a);
+	if (len == 3)
+		sort_3(a);
+	b = a;
+	printf("ignorar %d\n\n\n", b[0]->number);//preciso usar a variavel para compilar
 }

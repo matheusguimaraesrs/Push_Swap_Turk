@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/03 19:23:53 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/05 13:00:12 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 typedef struct s_stack
 {
 	int				number;
-	int				i;
+	int				index;
 	int				position;
 	int				target;
 	int				cost_a;
@@ -54,9 +54,21 @@ int					ft_isdigit(int c);
 // linked_list
 t_stack				*instance_node(int number);
 void				free_list(t_stack **lst);
+t_stack				*find_last(t_stack *stack);
+
+
 
 // sort
 void				sort_list(t_stack **a, t_stack **b, int *numbers, int len);
+int 				stack_len(t_stack *stack);
+void 				find_index(t_stack *stack);
+t_stack				*find_position(t_stack *stack);
+void				sort_2(int *numbers);
+void				sort_3(t_stack **stack);
+void				sa(t_stack **stack);
+void				sb(t_stack **stack);
+void				ss(t_stack **stack_a, t_stack **stack_b);
+// t_stack			*find_max(t_stack *stack);
 
 
 #endif
