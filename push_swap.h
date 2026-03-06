@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 13:00:12 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/05 21:34:34 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,13 @@ void				sort_3(t_stack **stack);
 void				sa(t_stack **stack);
 void				sb(t_stack **stack);
 void				ss(t_stack **stack_a, t_stack **stack_b);
-// t_stack			*find_max(t_stack *stack);
-
+void    			ra(t_stack **stack);
+void   		 		rb(t_stack **stack);
+void    			rr(t_stack **stack_a, t_stack **stack_b);
+void				rra(t_stack **stack);
+void				rrb(t_stack **stack);
+void				rrr(t_stack **stack_a, t_stack **stack_b);
+void				pa(t_stack **stack_a, t_stack **stack_b);
+void    			pb(t_stack **stack_a, t_stack **stack_b);
 
 #endif

@@ -32,6 +32,8 @@ SORT = 	sort/sort_list.c \
 		sort/sort_3.c \
 		sort/push.c \
 		sort/swap.c \
+		sort/rotate.c \
+		sort/reverse_rotate.c \
 		
 SRCS = $(MAIN) $(TREATMENTS) $(LIBFT) $(LINKED) $(SORT)
 
