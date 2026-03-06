@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 13:27:26 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 09:20:11 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/06 18:18:38 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ int	*start_treatments(char **matrix, int *len)
 	is_null_or_white_space(matrix, *len);
 	ft_isntnum(matrix);
 	list_str = remove_exe(matrix, --*len);
+	if (*len == 1)
+		*len = matrix_len(list_str);
 	numbers = convert_to_int(list_str, *len);
 	if (!numbers)
 		print_erro(2);

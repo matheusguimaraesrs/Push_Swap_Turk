@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 16:48:15 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 22:55:02 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/06 19:23:15 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static void	create_stack_a(t_stack **a, int *numbers, int len)
 		new_node = instance_node(numbers[i]);
 		if (!new_node)
 			return ;
-		new_node->position = i;
+		new_node->index = i;
 		if (*a == NULL)
 			*a = new_node;
 		else
@@ -42,7 +42,7 @@ static void	create_stack_a(t_stack **a, int *numbers, int len)
 void	sort_list(t_stack **a, t_stack **b, int *numbers, int len)
 {
 	create_stack_a(a, numbers, len);
-	assign_index(*a);
+	find_index(*a);
 	if (len == 3)
 		sort_3(a);
 	else

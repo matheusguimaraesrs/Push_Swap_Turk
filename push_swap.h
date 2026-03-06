@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 23:04:51 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/06 19:23:09 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ typedef struct s_stack
 {
 	int				number;
 	int				index;
-	int				position;
 	int				target;
 	int				cost_a;
 	int				cost_b;
@@ -57,26 +56,24 @@ void				free_list(t_stack **lst);
 t_stack				*find_last(t_stack *stack);
 
 // sort
-void				sort_list(t_stack **a, t_stack **b, int *numbers, int len);
-void				sort_all(t_stack **stack_a, t_stack **stack_b);
-void				sort_3(t_stack **stack);
-void				assign_index(t_stack *stack);
-int					node_len(t_stack *stack);
-void				find_index(t_stack *stack);
-t_stack				*find_position(t_stack *stack);
-void				sort_2(int *numbers);
-void				sort_3(t_stack **stack);
-void				sa(t_stack **stack);
-void				sb(t_stack **stack);
-void				ss(t_stack **stack_a, t_stack **stack_b);
-void				ra(t_stack **stack);
-void				rb(t_stack **stack);
-void				rr(t_stack **stack_a, t_stack **stack_b);
-void				rra(t_stack **stack);
-void				rrb(t_stack **stack);
-void				rrr(t_stack **stack_a, t_stack **stack_b);
-void				pa(t_stack **stack_a, t_stack **stack_b);
-void				pb(t_stack **stack_a, t_stack **stack_b);
-void				sort_all(t_stack **stack_a, t_stack **stack_b);
+void		sort_list(t_stack **a, t_stack **b, int *numbers, int len);
+void		sort_all(t_stack **stack_a, t_stack **stack_b);
+void		sort_3(t_stack **stack);
+int			node_len(t_stack *stack);
+void		find_index(t_stack *stack);
+ t_stack		*find_position(t_stack *stack);
+void		sort_2(int *numbers);
+void		sa(t_stack **stack);
+void		sb(t_stack **stack);
+void		ss(t_stack **stack_a, t_stack **stack_b);
+void		ra(t_stack **stack);
+void		rb(t_stack **stack);
+void		rr(t_stack **stack_a, t_stack **stack_b);
+void		rra(t_stack **stack);
+void		rrb(t_stack **stack);
+void		rrr(t_stack **stack_a, t_stack **stack_b);
+void		pa(t_stack **stack_a, t_stack **stack_b);
+void		pb(t_stack **stack_a, t_stack **stack_b);
+void		sort_all(t_stack **stack_a, t_stack **stack_b);
 
 #endif

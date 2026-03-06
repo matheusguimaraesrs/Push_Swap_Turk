@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 09:46:28 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 22:36:00 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/06 18:38:10 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,6 @@ void	sort_3(t_stack **stack)
 	a = (*stack)->index;
 	b = (*stack)->next->index;
 	c = (*stack)->next->next->index;
-	if (a < b && b < c)
-		return ;
 	if (a > b && a > c)
 		a_bigger(stack, b, c);
 	else if (b > a && b > c)

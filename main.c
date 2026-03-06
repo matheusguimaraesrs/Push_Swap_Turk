@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:20:12 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/06 07:41:59 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/06 19:14:35 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ int	main(int argc, char **argv)
 		sort_list(&a, &b, numbers, len);
 
 		t_stack	*tmp_a = a;
-		printf(">>> STACK A <<<\n");
 		while (tmp_a)
 		{
 			printf("%d ", tmp_a->number);

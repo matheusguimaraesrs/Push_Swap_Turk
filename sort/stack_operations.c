@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/04 22:17:23 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 23:04:51 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/06 18:24:39 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,11 +49,6 @@ void	find_index(t_stack *stack)
 		base->index = count;
 		base = base->next;
 	}
-}
-
-void	assign_index(t_stack *stack)
-{
-	find_index(stack);
 }
 
 int	node_len(t_stack *stack)
