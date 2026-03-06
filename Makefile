@@ -30,6 +30,7 @@ SORT = 	sort/sort_list.c \
 		sort/stack_operations.c \
 		sort/sort_2.c \
 		sort/sort_3.c \
+		sort/sort_all.c \
 		sort/push.c \
 		sort/swap.c \
 		sort/rotate.c \
