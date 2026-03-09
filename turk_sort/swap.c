@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 10:04:52 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 21:27:06 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/09 17:59:26 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,13 @@
 static void	swap(t_stack **stack)
 {
 	int	tmp;
+
 	tmp = (*stack)->number;
 	(*stack)->number = (*stack)->next->number;
 	(*stack)->next->number = tmp;
+	tmp = (*stack)->ranking;
+	(*stack)->ranking = (*stack)->next->ranking;
+	(*stack)->next->ranking = tmp;
 }
 
 void	sa(t_stack **stack)

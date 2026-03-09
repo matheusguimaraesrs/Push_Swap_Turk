@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/08 21:37:59 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/09 17:58:36 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ typedef struct s_stack
 {
 	int				number;
 	int				index;
-	int				position;
+	int				ranking;
 	int				target;
 	int				cost_a;
 	int				cost_b;
@@ -61,7 +61,8 @@ void		sort_list(t_stack **a, t_stack **b, int *numbers, int len);
 void		sort_3(t_stack **stack);
 int			node_len(t_stack *stack);
 void		find_index(t_stack **stack);
- t_stack		*find_position(t_stack *stack);
+void		find_position(t_stack **stack);
+void		find_minor_a(t_stack **stack_a);
 void		sort_2(int *numbers);
 void		sa(t_stack **stack);
 void		sb(t_stack **stack);

@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/08 20:18:37 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/08 21:37:23 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/09 07:33:27 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,23 @@
 
 static int	calcule_total(t_stack *stack)
 {
-	int	total_cost;
+	int	a;
+	int	b;
 
-	total_cost = stack->cost_a + stack->cost_b;
-	return (total_cost);
+	a = stack->cost_a;
+	b = stack->cost_b;
+	if (a < 0)
+		a = -a;
+	if (b < 0)
+		b = -b;
+	if ((stack->cost_a >= 0 && stack->cost_b >= 0)
+		|| (stack->cost_a <= 0 && stack->cost_b <= 0))
+	{
+		if (a > b)
+			return (a);
+		return (b);
+	}
+	return (a + b);
 }
 
 static t_stack	*find_cheapest(t_stack *stack_b)
@@ -41,50 +54,56 @@ static t_stack	*find_cheapest(t_stack *stack_b)
 	return (cheapest);
 }
 
-static void	rotate_stack_a(t_stack **stack_a, t_stack *cheapest)
+static void	do_rr_rrr(t_stack **sa, t_stack **sb, int *ca, int *cb)
 {
-	int	i;
-	int	len_a;
-
-	len_a = node_len(*stack_a);
-	i = cheapest->cost_a;
-	if (i > len_a / 2)
+	while (*ca > 0 && *cb > 0)
 	{
-		while (i++ < len_a)
-			rra(stack_a);
+		rr(sa, sb);
+		(*ca)--;
+		(*cb)--;
 	}
-	else
+	while (*ca < 0 && *cb < 0)
 	{
-		while (i-- > 0)
-			ra(stack_a);
+		rrr(sa, sb);
+		(*ca)++;
+		(*cb)++;
 	}
 }
 
-static void	rotate_stack_b(t_stack **stack_b, t_stack *cheapest)
+static void	do_remaining(t_stack **sa, t_stack **sb, int ca, int cb)
 {
-	int	i;
-	int	len_b;
-
-	len_b = node_len(*stack_b);
-	i = cheapest->cost_b;
-	if (i > len_b / 2)
+	while (ca > 0)
 	{
-		while (i++ < len_b)
-			rrb(stack_b);
+		ra(sa);
+		ca--;
 	}
-	else
+	while (ca < 0)
 	{
-		while (i-- > 0)
-			rb(stack_b);
+		rra(sa);
+		ca++;
+	}
+	while (cb > 0)
+	{
+		rb(sb);
+		cb--;
+	}
+	while (cb < 0)
+	{
+		rrb(sb);
+		cb++;
 	}
 }
 
 void	move(t_stack **stack_a, t_stack **stack_b)
 {
 	t_stack	*cheapest;
+	int		cost_a;
+	int		cost_b;
 
-    cheapest = find_cheapest(*stack_b);
-    rotate_stack_a(stack_a, cheapest);
-    rotate_stack_b(stack_b, cheapest);
+	cheapest = find_cheapest(*stack_b);
+	cost_a = cheapest->cost_a;
+	cost_b = cheapest->cost_b;
+	do_rr_rrr(stack_a, stack_b, &cost_a, &cost_b);
+	do_remaining(stack_a, stack_b, cost_a, cost_b);
     pa(stack_a, stack_b);
 }

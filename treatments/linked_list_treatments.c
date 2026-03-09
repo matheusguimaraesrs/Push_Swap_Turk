@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 19:15:35 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 12:56:24 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/09 18:02:02 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ t_stack	*instance_node(int number)
 		return (NULL);
 	node->number = number;
 	node->index = 0;
-	node->position = 0;
+	node->ranking = 0;
 	node->target = 0;
 	node->cost_a = 0;
 	node->cost_b = 0;

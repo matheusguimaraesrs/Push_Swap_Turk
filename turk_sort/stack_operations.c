@@ -6,11 +6,33 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/04 22:17:23 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/08 19:36:57 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/09 18:00:18 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+void	find_position(t_stack **stack)
+{
+    t_stack	*base;
+    t_stack	*compare;
+    int		count;
+
+    base = *stack;
+    while (base)
+    {
+        count = 0;
+        compare = *stack;
+        while (compare)
+        {
+            if (compare->number < base->number)
+                count++;
+            compare = compare->next;
+        }
+        base->ranking = count;
+        base = base->next;
+    }
+}
 
 void	find_index(t_stack **stack)
 {
@@ -30,29 +52,62 @@ void	find_index(t_stack **stack)
 void	find_target(t_stack **stack_a, t_stack **stack_b)
 {
 	t_stack	*tmp_b;
-    t_stack	*tmp_a;
-    int		target;
-	int		minor_a;
+	t_stack	*tmp_a;
+	int		target_pos;
+	int		min_pos;
 
 	tmp_b = *stack_b;
 	while (tmp_b)
 	{
 		tmp_a = *stack_a;
-		target = INT_MAX;
-		minor_a = INT_MAX;
+		target_pos = INT_MAX;
+		min_pos = INT_MAX;
 		while (tmp_a)
 		{
-			if (tmp_a->number > tmp_b->number && tmp_a->number < target)
-				target = tmp_a->number;
-			if (tmp_a->number < minor_a)
-				minor_a = tmp_a->number;
+			if (tmp_a->ranking > tmp_b->ranking
+				&& tmp_a->ranking < target_pos)
+				target_pos = tmp_a->ranking;
+			if (tmp_a->ranking < min_pos)
+				min_pos = tmp_a->ranking;
 			tmp_a = tmp_a->next;
 		}
-		if (target == INT_MAX)
-			tmp_b->target = minor_a;
+		if (target_pos == INT_MAX)
+			tmp_b->target = min_pos;
 		else
-			tmp_b->target = target;
-		tmp_b = tmp_b->next;		
+			tmp_b->target = target_pos;
+		tmp_b = tmp_b->next;
+	}
+}
+
+void	find_minor_a(t_stack **stack_a)
+{
+	t_stack	*tmp;
+	int		min_pos;
+	int		min_idx;
+	int		len;
+
+	tmp = *stack_a;
+	min_pos = INT_MAX;
+	min_idx = 0;
+	len = node_len(*stack_a);
+	while (tmp)
+	{
+		if (tmp->ranking < min_pos)
+		{
+			min_pos = tmp->ranking;
+			min_idx = tmp->index;
+		}
+		tmp = tmp->next;
+	}
+	if (min_idx <= len / 2)
+	{
+		while ((*stack_a)->ranking != min_pos)
+			ra(stack_a);
+	}
+	else
+	{
+		while ((*stack_a)->ranking != min_pos)
+			rra(stack_a);
 	}
 }
 

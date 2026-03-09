@@ -37,20 +37,14 @@ TURK_SORT = 	turk_sort/sort_list.c \
 		turk_sort/move.c \
 		
 SRCS = $(MAIN) $(TREATMENTS) $(LIBFT) $(TURK_SORT)
-
-#SRCS_BONUS = 
 				
 OBJS = $(SRCS:.c=.o)
-#OBJS_BONUS = $(SRCS_BONUS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $@
 	@echo "push_swap compiled!"
-
-#bonus: $(OBJS_BONUS)
-#	$(CC) $(CFLAGS) $(OBJS_BONUS) -o $(NAME_BONUS)
 
 .o: .c
 	$(CC) $(CFLAGS) -c $< -o $@
