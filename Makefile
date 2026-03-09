@@ -13,6 +13,7 @@ TREATMENTS =	treatments/is_null_or_white_space.c \
 				treatments/free_matrixstr.c \
 				treatments/is_duplicate.c \
 				treatments/already_sorted.c \
+				treatments/linked_list_treatments.c \
 
 LIBFT = libft/ft_split.c \
 		libft/ft_strdup.c \
@@ -24,19 +25,18 @@ LIBFT = libft/ft_split.c \
 		libft/ft_atol.c \
 		libft/ft_isdigit.c \
 
-LINKED = 	linked_list/linked_list_treatments.c \
-
-SORT = 	sort/sort_list.c \
-		sort/stack_operations.c \
-		sort/sort_2.c \
-		sort/sort_3.c \
-		sort/sort_all.c \
-		sort/push.c \
-		sort/swap.c \
-		sort/rotate.c \
-		sort/reverse_rotate.c \
+TURK_SORT = 	turk_sort/sort_list.c \
+		turk_sort/stack_operations.c \
+		turk_sort/sort_2.c \
+		turk_sort/sort_3.c \
+		turk_sort/push.c \
+		turk_sort/swap.c \
+		turk_sort/rotate.c \
+		turk_sort/reverse_rotate.c \
+		turk_sort/calculate_cost.c \
+		turk_sort/move.c \
 		
-SRCS = $(MAIN) $(TREATMENTS) $(LIBFT) $(LINKED) $(SORT)
+SRCS = $(MAIN) $(TREATMENTS) $(LIBFT) $(TURK_SORT)
 
 #SRCS_BONUS = 
 				

@@ -6,48 +6,53 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/04 22:17:23 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/06 18:24:39 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/08 19:36:57 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-t_stack	*find_position(t_stack *stack)
+void	find_index(t_stack **stack)
 {
-	int		position;
 	t_stack	*tmp;
-
-	if (stack == NULL)
-		return (NULL);
-	tmp = stack;
-	position = 1;
-	while (tmp->next)
+	int		i;
+	
+	tmp = *stack;
+	i = 0;
+	while (tmp)
 	{
-		tmp->position = position;
-		tmp = tmp->next;
+		tmp->index = i;
+		i++;
+		tmp = tmp->next;	
 	}
-	return (tmp);
 }
 
-void	find_index(t_stack *stack)
+void	find_target(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack	*base;
-	t_stack	*compare;
-	int		count;
+	t_stack	*tmp_b;
+    t_stack	*tmp_a;
+    int		target;
+	int		minor_a;
 
-	base = stack;
-	while (base)
+	tmp_b = *stack_b;
+	while (tmp_b)
 	{
-		count = 0;
-		compare = stack;
-		while (compare)
+		tmp_a = *stack_a;
+		target = INT_MAX;
+		minor_a = INT_MAX;
+		while (tmp_a)
 		{
-			if (compare->number < base->number)
-				count++;
-			compare = compare->next;
+			if (tmp_a->number > tmp_b->number && tmp_a->number < target)
+				target = tmp_a->number;
+			if (tmp_a->number < minor_a)
+				minor_a = tmp_a->number;
+			tmp_a = tmp_a->next;
 		}
-		base->index = count;
-		base = base->next;
+		if (target == INT_MAX)
+			tmp_b->target = minor_a;
+		else
+			tmp_b->target = target;
+		tmp_b = tmp_b->next;		
 	}
 }
 
