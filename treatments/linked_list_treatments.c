@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 19:15:35 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 17:01:17 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 19:50:29 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,27 +80,27 @@ void	find_target(t_stack **stack_a, t_stack **stack_b)
 {
 	t_stack	*tmp_b;
 	t_stack	*tmp_a;
-	int		target_pos;
-	int		min_pos;
+	int		smallest_target;
+	int		smallest;
 
 	tmp_b = *stack_b;
 	while (tmp_b)
 	{
 		tmp_a = *stack_a;
-		target_pos = INT_MAX;
-		min_pos = INT_MAX;
+		smallest_target = INT_MAX;
+		smallest = INT_MAX;
 		while (tmp_a)
 		{
-			if (tmp_a->ranking > tmp_b->ranking && tmp_a->ranking < target_pos)
-				target_pos = tmp_a->ranking;
-			if (tmp_a->ranking < min_pos)
-				min_pos = tmp_a->ranking;
+			if (tmp_a->ranking > tmp_b->ranking && tmp_a->ranking < smallest_target)
+				smallest_target = tmp_a->ranking;
+			if (tmp_a->ranking < smallest)
+				smallest = tmp_a->ranking;
 			tmp_a = tmp_a->next;
 		}
-		if (target_pos == INT_MAX)
-			tmp_b->target = min_pos;
+		if (smallest_target == INT_MAX)
+			tmp_b->target = smallest;
 		else
-			tmp_b->target = target_pos;
+			tmp_b->target = smallest_target;
 		tmp_b = tmp_b->next;
 	}
 }
