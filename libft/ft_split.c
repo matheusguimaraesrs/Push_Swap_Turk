@@ -6,13 +6,13 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 19:14:19 by matguima          #+#    #+#             */
-/*   Updated: 2026/02/28 19:41:28 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:41:59 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int	count(char const *s, char c)
+static int	count_words(char const *s, char c)
 {
 	int	i;
 	int	count;
@@ -31,46 +31,62 @@ static int	count(char const *s, char c)
 	return (count);
 }
 
-static bool	wasnt_allocated(char **list, size_t j)
+static bool	wasnt_allocated(char **matrix, int j)
 {
-	if (!list[j])
+	if (!matrix[j])
 	{
 		while (j > 0)
-		{
-			j--;
-			free(list[j]);
-		}
-		free(list);
+			free(matrix[--j]);
+		free(matrix);
 		return (true);
 	}
 	return (false);
 }
 
-char	**ft_split(char const *s, char c)
+static char	**fill_matrix(char const *s, char c, char **matrix)
 {
-	char	**list;
-	int		i;
-	int		j;
-	int		start;
+	int	i;
+	int	j;
+	int	start;
 
 	i = 0;
-	j = -1;
-	list = (char **)malloc((count(s, c) + 1) * sizeof(char *));
-	if (!list)
-		return (NULL);
+	j = 0;
+	start = 0;
 	while (s[i])
 	{
-		while (s[i] == c)
-			i++;
-		start = i;
-		while (s[i] && s[i] != c)
-			i++;
-		if (i > start)
+		if (s[i] != c)
 		{
-			list[++j] = ft_substr(s, start, i - start);
-			if (wasnt_allocated(list, j))
+			start = i;
+			while (s[i] && s[i] != c)
+				i++;
+			matrix[j] = ft_substr(s, start, i - start);
+			if (wasnt_allocated(matrix, j))
 				return (NULL);
+			j++;
 		}
+		else
+			i++;
 	}
-	return (list);
+	matrix[j] = NULL;
+	return (matrix);
+}
+
+char	**ft_split(char *s, char c)
+{
+	char	**matrix;
+	int		num_word;
+
+	if (!s)
+		return (NULL);
+	num_word = count_words(s, c);
+	matrix = (char **)malloc((num_word + 1) * sizeof(char *));
+	if (!matrix)
+	{
+		free(matrix);
+		return (NULL);
+	}
+	if (!fill_matrix(s, c, matrix))
+		return (NULL);
+	free(s);
+	return (matrix);
 }

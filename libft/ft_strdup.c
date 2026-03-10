@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 16:47:11 by matguima          #+#    #+#             */
-/*   Updated: 2026/02/28 19:47:11 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/04 17:43:38 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ char	*ft_strdup(const char *str)
 
 	dup = (char *)malloc(ft_strlen(str) * sizeof(char) + 1);
 	if (!dup)
-	return (NULL);
+		return (NULL);
 	i = 0;
 	convert = (char *)str;
 	while (convert[i])

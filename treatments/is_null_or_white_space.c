@@ -6,27 +6,21 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 14:48:01 by matguima          #+#    #+#             */
-/*   Updated: 2026/02/28 16:45:11 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:40:19 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static bool	white_space(char **matrix)
+static bool	white_space(char *matrix)
 {
 	int	i;
-	int	j;
 
-	i = 1;
+	i = 0;
 	while (matrix[i])
 	{
-		j = 0;
-		while (matrix[i][j])
-		{
-			if (matrix[i][j] != ' ')
-				return (false);
-			j++;
-		}
+		if (matrix[i] != ' ')
+			return (false);
 		i++;
 	}
 	return (true);
@@ -41,7 +35,7 @@ void	is_null_or_white_space(char **matrix, int len)
 	{
 		if (matrix[i] == NULL || matrix[i][0] == '\0')
 			print_erro(2);
-		if (white_space(matrix))
+		if (white_space(matrix[i]))
 			print_erro(2);
 		i++;
 	}
