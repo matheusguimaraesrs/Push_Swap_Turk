@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:20:12 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/09 07:39:53 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:36:14 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 int	main(int argc, char **argv)
 {
-	int	*numbers;
-	int	len;
-	t_stack	*a; 
+	int		*numbers;
+	int		len;
+	t_stack	*a;
 	t_stack	*b;
-	
+
 	a = NULL;
 	b = NULL;
 	len = 0;

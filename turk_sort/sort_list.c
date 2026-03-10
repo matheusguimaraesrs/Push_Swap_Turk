@@ -6,12 +6,11 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 16:48:15 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/09 20:35:54 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:49:24 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
 
 static void	send_to_a(t_stack **stack_a, t_stack **stack_b)
 {
@@ -72,7 +71,7 @@ static void	create_stack_a(t_stack **stack_a, int *numbers, int len)
 			while (last->next)
 				last = last->next;
 			last->next = new_node;
-		new_node->previous = last;
+			new_node->previous = last;
 		}
 		i++;
 	}
@@ -91,4 +90,3 @@ void	sort_list(t_stack **stack_a, t_stack **stack_b, int *numbers, int len)
 		send_to_a(stack_a, stack_b);
 	}
 }
-

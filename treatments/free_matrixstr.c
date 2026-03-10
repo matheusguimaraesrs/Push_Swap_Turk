@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/01 18:34:49 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/01 19:51:51 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:40:32 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,3 @@ void	free_matrixstr(char **list_str)
 	}
 	free(list_str);
 }
-

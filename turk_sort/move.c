@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/08 20:18:37 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/09 07:33:27 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:39:37 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ static int	calcule_total(t_stack *stack)
 		a = -a;
 	if (b < 0)
 		b = -b;
-	if ((stack->cost_a >= 0 && stack->cost_b >= 0)
-		|| (stack->cost_a <= 0 && stack->cost_b <= 0))
+	if ((stack->cost_a >= 0 && stack->cost_b >= 0) || (stack->cost_a <= 0
+			&& stack->cost_b <= 0))
 	{
 		if (a > b)
 			return (a);
@@ -105,5 +105,5 @@ void	move(t_stack **stack_a, t_stack **stack_b)
 	cost_b = cheapest->cost_b;
 	do_rr_rrr(stack_a, stack_b, &cost_a, &cost_b);
 	do_remaining(stack_a, stack_b, cost_a, cost_b);
-    pa(stack_a, stack_b);
+	pa(stack_a, stack_b);
 }

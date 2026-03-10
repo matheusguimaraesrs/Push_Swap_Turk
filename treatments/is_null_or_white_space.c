@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 14:48:01 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/09 18:43:56 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:40:19 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static bool	white_space(char *matrix)
 {
-	int		i;
+	int	i;
 
 	i = 0;
 	while (matrix[i])

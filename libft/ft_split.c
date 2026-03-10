@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 19:14:19 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/01 20:50:36 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:41:59 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,30 +42,31 @@ static bool	wasnt_allocated(char **matrix, int j)
 	}
 	return (false);
 }
-static char **fill_matrix(char const *s, char c, char **matrix)
+
+static char	**fill_matrix(char const *s, char c, char **matrix)
 {
-	int i;
-	int j;
-	int start;
-	
+	int	i;
+	int	j;
+	int	start;
+
 	i = 0;
 	j = 0;
 	start = 0;
 	while (s[i])
-    {
-        if (s[i] != c)
-        {
-            start = i;
-            while (s[i] && s[i] != c)
-                i++;            
-            matrix[j] = ft_substr(s, start, i - start);
-            if (wasnt_allocated(matrix, j))
-                return (NULL);
-            j++;
-        }
-        else
-            i++;
-    }
+	{
+		if (s[i] != c)
+		{
+			start = i;
+			while (s[i] && s[i] != c)
+				i++;
+			matrix[j] = ft_substr(s, start, i - start);
+			if (wasnt_allocated(matrix, j))
+				return (NULL);
+			j++;
+		}
+		else
+			i++;
+	}
 	matrix[j] = NULL;
 	return (matrix);
 }

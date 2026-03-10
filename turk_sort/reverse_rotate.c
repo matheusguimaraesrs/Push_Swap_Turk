@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 19:59:43 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/05 22:31:27 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 16:39:05 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,3 @@ void	rrr(t_stack **stack_a, t_stack **stack_b)
 	reverse_rotate(stack_b);
 	write(1, "rrr\n", 4);
 }
-
