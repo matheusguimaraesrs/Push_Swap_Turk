@@ -6,13 +6,13 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/04 22:17:23 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/09 18:00:18 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/09 19:27:41 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	find_position(t_stack **stack)
+void	find_ranking(t_stack **stack)
 {
     t_stack	*base;
     t_stack	*compare;
