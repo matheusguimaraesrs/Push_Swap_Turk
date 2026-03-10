@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 09:11:55 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 16:37:23 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 17:33:19 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,6 @@ void	sort_2(int *numbers)
 		numbers[1] = tmp;
 		write(1, "sa\n", 3);
 		free(numbers);
-		exit(1);
+		exit(0);
 	}
 }

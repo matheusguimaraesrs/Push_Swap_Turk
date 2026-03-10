@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 16:48:15 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 16:49:24 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 18:58:58 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ static void	create_stack_a(t_stack **stack_a, int *numbers, int len)
 			while (last->next)
 				last = last->next;
 			last->next = new_node;
-			new_node->previous = last;
 		}
 		i++;
 	}

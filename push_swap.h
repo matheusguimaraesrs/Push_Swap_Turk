@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 11:13:27 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 17:00:00 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 18:58:58 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ typedef struct s_stack
 	int				cost_a;
 	int				cost_b;
 	struct s_stack	*next;
-	struct s_stack	*previous;
 }					t_stack;
 
 // treatments

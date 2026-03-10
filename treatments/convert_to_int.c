@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/01 17:58:34 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 16:40:37 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 17:20:50 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	*convert_to_int(char **list_str, int len)
 	while (i < len)
 	{
 		long_num = ft_atol(list_str[i]);
-		if (!(long_num >= INT_MIN && long_num <= INT_MAX))
+		if (long_num < INT_MIN || long_num > INT_MAX)
 		{
 			free_matrixstr(list_str);
 			free(numbers);

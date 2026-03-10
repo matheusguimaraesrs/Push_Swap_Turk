@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 19:59:43 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 16:39:05 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/10 18:58:58 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@ static void	reverse_rotate(t_stack **stack)
 		second_last = second_last->next;
 	second_last->next = NULL;
 	last->next = *stack;
-	(*stack)->previous = last;
-	last->previous = NULL;
 	*stack = last;
 }
 
