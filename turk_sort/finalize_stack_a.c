@@ -12,45 +12,45 @@
 
 #include "../push_swap.h"
 
-static void	locate_min_rank(t_stack *stack, int *min_pos, int *min_idx)
+static void	locate_min_rank(t_stack *stack, int *ranking, int *index)
 {
 	t_stack	*tmp;
 
 	tmp = stack;
-	*min_pos = INT_MAX;
-	*min_idx = 0;
+	*ranking = INT_MAX;
+	*index = 0;
 	while (tmp)
 	{
-		if (tmp->ranking < *min_pos)
+		if (tmp->ranking < *ranking)
 		{
-			*min_pos = tmp->ranking;
-			*min_idx = tmp->index;
+			*ranking = tmp->ranking;
+			*index = tmp->index;
 		}
 		tmp = tmp->next;
 	}
 }
 
-static void	rotate_to_min(t_stack **stack_a, int min_pos, int min_idx, int len)
+static void	organize(t_stack **stack_a, int ranking, int index, int len)
 {
-	if (min_idx <= len / 2)
+	if (index <= len / 2)
 	{
-		while ((*stack_a)->ranking != min_pos)
+		while ((*stack_a)->ranking != ranking)
 			ra(stack_a);
 	}
 	else
 	{
-		while ((*stack_a)->ranking != min_pos)
+		while ((*stack_a)->ranking != ranking)
 			rra(stack_a);
 	}
 }
 
-void	find_minor_a(t_stack **stack_a)
+void	finalize_stack_a(t_stack **stack_a)
 {
-	int	min_pos;
-	int	min_idx;
+	int	ranking;
+	int	index;
 	int	len;
 
-	locate_min_rank(*stack_a, &min_pos, &min_idx);
+	locate_min_rank(*stack_a, &ranking, &index);
 	len = node_len(*stack_a);
-	rotate_to_min(stack_a, min_pos, min_idx, len);
+	organize(stack_a, ranking, index, len);
 }
