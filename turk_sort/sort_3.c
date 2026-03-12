@@ -6,15 +6,15 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 09:46:28 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/08 21:29:39 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/11 08:02:03 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	a_bigger(t_stack **stack, int b, int c)
+static void	a_bigger(t_stack **stack, int middle, int bottom)
 {
-	if (b < c)
+	if (middle < bottom)
 		ra(stack);
 	else
 	{
@@ -23,16 +23,16 @@ static void	a_bigger(t_stack **stack, int b, int c)
 	}
 }
 
-static void	b_bigger(t_stack **stack, int a, int c)
+static void	b_bigger(t_stack **stack, int top, int bottom)
 {
 	rra(stack);
-	if (a < c)
+	if (top < bottom)
 		sa(stack);
 }
 
-static void	c_bigger(t_stack **stack, int a, int b)
+static void	c_bigger(t_stack **stack, int top, int middle)
 {
-	if (a > b)
+	if (top > middle)
 		sa(stack);
 	else
 		rra(stack);
@@ -40,17 +40,17 @@ static void	c_bigger(t_stack **stack, int a, int b)
 
 void	sort_3(t_stack **stack)
 {
-	int	a;
-	int	b;
-	int	c;
+	int	top;
+	int	middle;
+	int	bottom;
 
-	a = (*stack)->number;
-	b = (*stack)->next->number;
-	c = (*stack)->next->next->number;
-	if (a > b && a > c)
-		a_bigger(stack, b, c);
-	else if (b > a && b > c)
-		b_bigger(stack, a, c);
-	else if (c > a && c > b)
-		c_bigger(stack, a, b);
+	top = (*stack)->number;
+	middle = (*stack)->next->number;
+	bottom = (*stack)->next->next->number;
+	if (top > middle && top > bottom)
+		a_bigger(stack, middle, bottom);
+	else if (middle > top && middle > bottom)
+		b_bigger(stack, top, bottom);
+	else if (bottom > top && bottom > middle)
+		c_bigger(stack, top, middle);
 }

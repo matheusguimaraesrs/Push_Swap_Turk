@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 19:15:35 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 19:50:29 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/11 07:19:34 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	find_ranking(t_stack **stack)
 		compare = *stack;
 		while (compare)
 		{
-			if (compare->number < base->number)
+			if (base->number > compare->number)
 				count++;
 			compare = compare->next;
 		}
