@@ -28,7 +28,7 @@ LIBFT = libft/ft_split.c \
 		libft/node_len.c \
 
 TURK_SORT = 	turk_sort/sort_list.c \
-		turk_sort/find_minor_a.c \
+		turk_sort/finalize_stack_a.c \
 		turk_sort/sort_2.c \
 		turk_sort/sort_3.c \
 		turk_sort/push.c \

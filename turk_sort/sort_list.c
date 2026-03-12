@@ -6,7 +6,7 @@
 /*   By: matguima <matguima@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/03 16:48:15 by matguima          #+#    #+#             */
-/*   Updated: 2026/03/10 18:58:58 by matguima         ###   ########.fr       */
+/*   Updated: 2026/03/12 17:27:57 by matguima         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static void	send_to_a(t_stack **stack_a, t_stack **stack_b)
 		move(stack_a, stack_b);
 	}
 	find_index(stack_a);
-	find_minor_a(stack_a);
+	finalize_stack_a(stack_a);
 }
 
 static void	send_to_b(t_stack **stack_a, t_stack **stack_b, int len)
@@ -67,9 +67,7 @@ static void	create_stack_a(t_stack **stack_a, int *numbers, int len)
 			*stack_a = new_node;
 		else
 		{
-			last = *stack_a;
-			while (last->next)
-				last = last->next;
+			last = find_last(*stack_a);
 			last->next = new_node;
 		}
 		i++;
